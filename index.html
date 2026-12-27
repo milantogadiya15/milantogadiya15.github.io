@@ -4,155 +4,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milan Togadiya - Unity Game Developer</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Security protection - loads first -->
-    <script src="security.js"></script>
+    <title>Milan Togadiya — Unity Game Developer</title>
+    <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Security protection -->
+    <script src="security.js"></script>
 </head>
 
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="logo">Milan Togadiya</div>
+    <nav class="navbar" aria-label="Primary Navigation">
+        <a href="#home" class="brand-wrap">
+            <span class="brand-icon-wrapper">MT</span>
+            <span class="brand-title-group">
+                <span class="logo">Milan Togadiya</span>
+                <span class="brand-badge">Portfolio</span>
+            </span>
+        </a>
         <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
+            <li><a href="#home" class="active">Home</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact" class="nav-cta">Say Hello</a></li>
         </ul>
-        <div class="burger">
+        <div class="nav-status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open for Work</span>
+        </div>
+        <button class="burger" type="button" aria-label="Toggle menu">
             <div class="line1"></div>
             <div class="line2"></div>
             <div class="line3"></div>
-        </div>
+        </button>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <span class="subtitle">Hello, I'm</span>
-            <h1 class="animate-text">Milan Togadiya</h1>
-            <h2 class="animate-text-delay">Unity Game Developer & Mobile Specialist</h2>
+            <span class="subtitle">Available for freelance projects</span>
+            <h1>Hi, I'm <span class="hero-hand-accent">Milan</span> Togadiya</h1>
+            <h2>Unity Game Developer &amp; Mobile Specialist</h2>
             <p class="achievements">
                 <span><i class="fas fa-calendar-check"></i> 2+ Years Experience</span>
                 <span><i class="fas fa-gamepad"></i> 10+ Games Shipped</span>
                 <span><i class="fas fa-star"></i> Top Rated Freelancer</span>
             </p>
             <p class="hero-description">
-                Transforming creative visions into exceptional gaming experiences. Specializing in custom, optimized,
-                and immersive mobile games that engage and delight players.
+                Transforming creative visions into fun, smooth, and well-optimized mobile games.
+                From hyper-casual puzzles to 3D strategy simulators — crafted with care in Unity &amp; C#.
             </p>
             <div class="cta-buttons">
-                <a href="#projects" class="cta-button primary">View My Work</a>
+                <a href="#projects" class="cta-button primary">View My Work <i class="fas fa-arrow-right"></i></a>
                 <a href="#contact" class="cta-button secondary">Hire Me</a>
             </div>
         </div>
+
         <div class="hero-image">
-            <div class="profile-circle">
-                <img src="assets/images/Profile.png" alt="Milan Togadiya">
-            </div>
-            <div class="circle-bg"></div>
-            <div class="tech-stack">
-                <div class="tech-icon"><i class="bi bi-unity"></i></div>
-                <div class="tech-icon"><i class="bi bi-code-slash"></i></div>
-                <div class="tech-icon"><i class="bi bi-phone"></i></div>
-                <div class="tech-icon"><i class="bi bi-controller"></i></div>
+            <div class="profile-paper-frame">
+                <div class="profile-circle">
+                    <img src="assets/images/Profile.png" alt="Milan Togadiya portrait">
+                </div>
+                <div class="tech-stack">
+                    <div class="tech-icon" title="Unity"><i class="bi bi-unity"></i></div>
+                    <div class="tech-icon" title="C#"><i class="bi bi-code-slash"></i></div>
+                    <div class="tech-icon" title="Mobile Games"><i class="bi bi-phone"></i></div>
+                    <div class="tech-icon" title="Game Design"><i class="bi bi-controller"></i></div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
     <section id="skills" class="skills">
-        <h2>My Skills</h2>
+        <div class="section-header">
+            <span class="section-subtitle">My Toolkit</span>
+            <h2>Skills I Work With</h2>
+            <p class="section-description">The engines, languages, and tools I use every day to build and ship mobile games.</p>
+        </div>
+
         <div class="skills-container">
-            <!-- Game Development Skills -->
             <div class="skills-category">
                 <h3><span class="category-indicator"></span>Game Development</h3>
                 <div class="skills-grid">
-                    <div class="skill-card">
-                        <i class="bi bi-unity skill-icon"></i>
-                        <span class="skill-name">Unity</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-code-slash skill-icon"></i>
-                        <span class="skill-name">C#</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-controller skill-icon"></i>
-                        <span class="skill-name">Game Design</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-people skill-icon"></i>
-                        <span class="skill-name">Multiplayer</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-phone skill-icon"></i>
-                        <span class="skill-name">Mobile Games</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-box skill-icon"></i>
-                        <span class="skill-name">3D Modeling</span>
-                    </div>
+                    <div class="skill-card"><i class="bi bi-unity skill-icon"></i><span class="skill-name">Unity</span></div>
+                    <div class="skill-card"><i class="bi bi-code-slash skill-icon"></i><span class="skill-name">C#</span></div>
+                    <div class="skill-card"><i class="bi bi-controller skill-icon"></i><span class="skill-name">Game Design</span></div>
+                    <div class="skill-card"><i class="bi bi-people skill-icon"></i><span class="skill-name">Multiplayer</span></div>
+                    <div class="skill-card"><i class="bi bi-phone skill-icon"></i><span class="skill-name">Mobile Games</span></div>
+                    <div class="skill-card"><i class="bi bi-box skill-icon"></i><span class="skill-name">3D Modeling</span></div>
                 </div>
             </div>
 
-            <!-- Other Skills -->
-            <div class="skills-category">
-                <h3><span class="category-indicator"></span>Other Skills</h3>
+            <div class="skills-category is-other">
+                <h3><span class="category-indicator"></span>Web, Backend &amp; Tools</h3>
                 <div class="skills-grid">
-                    <div class="skill-card">
-                        <i class="fab fa-node-js skill-icon"></i>
-                        <span class="skill-name">Node.js</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fab fa-php skill-icon"></i>
-                        <span class="skill-name">PHP</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="fab fa-react skill-icon"></i>
-                        <span class="skill-name">React.js</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-hdd-network skill-icon"></i>
-                        <span class="skill-name">Socket.io</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-database skill-icon"></i>
-                        <span class="skill-name">MongoDB</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-google-play skill-icon"></i>
-                        <span class="skill-name">PlayConsole</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-palette skill-icon"></i>
-                        <span class="skill-name">UI/UX Design</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-git skill-icon"></i>
-                        <span class="skill-name">Git</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-speedometer2 skill-icon"></i>
-                        <span class="skill-name">Performance Optimization</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-infinity skill-icon"></i>
-                        <span class="skill-name">CI/CD</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-hdd-network skill-icon"></i>
-                        <span class="skill-name">Photon/Mirror</span>
-                    </div>
-                    <div class="skill-card">
-                        <i class="bi bi-box-seam skill-icon"></i>
-                        <span class="skill-name">Blockchain/NFT</span>
-                    </div>
+                    <div class="skill-card"><i class="fab fa-node-js skill-icon"></i><span class="skill-name">Node.js</span></div>
+                    <div class="skill-card"><i class="fab fa-php skill-icon"></i><span class="skill-name">PHP</span></div>
+                    <div class="skill-card"><i class="fab fa-react skill-icon"></i><span class="skill-name">React.js</span></div>
+                    <div class="skill-card"><i class="bi bi-hdd-network skill-icon"></i><span class="skill-name">Socket.io</span></div>
+                    <div class="skill-card"><i class="bi bi-database skill-icon"></i><span class="skill-name">MongoDB</span></div>
+                    <div class="skill-card"><i class="bi bi-google-play skill-icon"></i><span class="skill-name">Play Console</span></div>
+                    <div class="skill-card"><i class="bi bi-palette skill-icon"></i><span class="skill-name">UI/UX Design</span></div>
+                    <div class="skill-card"><i class="bi bi-git skill-icon"></i><span class="skill-name">Git</span></div>
+                    <div class="skill-card"><i class="bi bi-speedometer2 skill-icon"></i><span class="skill-name">Optimization</span></div>
+                    <div class="skill-card"><i class="bi bi-infinity skill-icon"></i><span class="skill-name">CI/CD</span></div>
+                    <div class="skill-card"><i class="bi bi-broadcast skill-icon"></i><span class="skill-name">Photon / Mirror</span></div>
+                    <div class="skill-card"><i class="bi bi-box-seam skill-icon"></i><span class="skill-name">Blockchain / NFT</span></div>
                 </div>
             </div>
         </div>
@@ -163,12 +123,11 @@
         <div class="section-header">
             <span class="section-subtitle">My Recent Work</span>
             <h2>Featured Projects</h2>
-            <p class="section-description">A selection of my recent game development projects showcasing technical
-                skills and creative solutions.</p>
+            <p class="section-description">A selection of mobile games showcasing clean gameplay, mechanics, and creative polish.</p>
         </div>
 
         <div class="project-grid" id="projectsContainer">
-            <!-- Projects loaded dynamically from projects.json -->
+            <!-- Projects loaded dynamically via TypeScript -->
         </div>
 
         <div class="center-button">
@@ -181,63 +140,55 @@
         <div class="section-header">
             <span class="section-subtitle">What I Offer</span>
             <h2>My Services</h2>
-            <p class="section-description">Expert solutions tailored to your specific game development needs.</p>
+            <p class="section-description">Hands-on game development support tailored to your idea, platform, and timeline.</p>
         </div>
 
         <div class="services-grid">
             <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-gamepad"></i>
-                </div>
+                <span class="service-num" aria-hidden="true">01</span>
+                <div class="service-icon"><i class="fas fa-gamepad"></i></div>
                 <h3>Mobile Game Development</h3>
-                <p>Creating engaging mobile games with optimized performance for both Android and iOS platforms. I focus
-                    on smooth gameplay, intuitive controls, and visually appealing designs.</p>
+                <p>Creating engaging mobile games with smooth performance for both Android and iOS platforms.</p>
                 <div class="service-features">
-                    <span><i class="fas fa-check"></i> Android & iOS</span>
-                    <span><i class="fas fa-check"></i> Performance Optimization</span>
-                    <span><i class="fas fa-check"></i> Monetization Integration</span>
+                    <span><i class="fas fa-check"></i> Android &amp; iOS builds</span>
+                    <span><i class="fas fa-check"></i> Performance optimization</span>
+                    <span><i class="fas fa-check"></i> Ads &amp; IAP monetization</span>
                 </div>
             </div>
 
             <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-code"></i>
-                </div>
+                <span class="service-num" aria-hidden="true">02</span>
+                <div class="service-icon"><i class="fas fa-code"></i></div>
                 <h3>Game Programming</h3>
-                <p>Clean, efficient code implementation for game mechanics and features using Unity and C#. I deliver
-                    well-structured, maintainable code that brings your game concepts to life.</p>
+                <p>Clean, efficient C# code for custom gameplay mechanics, systems, and scalable architecture.</p>
                 <div class="service-features">
-                    <span><i class="fas fa-check"></i> Custom Game Mechanics</span>
-                    <span><i class="fas fa-check"></i> AI Development</span>
-                    <span><i class="fas fa-check"></i> Physics & Gameplay Systems</span>
+                    <span><i class="fas fa-check"></i> Custom game mechanics</span>
+                    <span><i class="fas fa-check"></i> AI development</span>
+                    <span><i class="fas fa-check"></i> Physics &amp; level systems</span>
                 </div>
             </div>
 
             <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-palette"></i>
-                </div>
+                <span class="service-num" aria-hidden="true">03</span>
+                <div class="service-icon"><i class="fas fa-palette"></i></div>
                 <h3>UI/UX Design</h3>
-                <p>Designing intuitive and attractive game interfaces for better user engagement. I create interfaces
-                    that enhance player experience while maintaining your game's unique style.</p>
+                <p>Intuitive and attractive game interfaces that match your game's style and improve player retention.</p>
                 <div class="service-features">
-                    <span><i class="fas fa-check"></i> Intuitive Navigation</span>
-                    <span><i class="fas fa-check"></i> Responsive Layouts</span>
-                    <span><i class="fas fa-check"></i> Visual Feedback Systems</span>
+                    <span><i class="fas fa-check"></i> Clean menus &amp; HUDs</span>
+                    <span><i class="fas fa-check"></i> Responsive layouts</span>
+                    <span><i class="fas fa-check"></i> Visual feedback polish</span>
                 </div>
             </div>
 
             <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-tools"></i>
-                </div>
-                <h3>Bug Fixing & Optimization</h3>
-                <p>Thorough debugging and performance optimization for smooth gameplay experience. I identify and
-                    resolve issues to ensure your game runs flawlessly on target platforms.</p>
+                <span class="service-num" aria-hidden="true">04</span>
+                <div class="service-icon"><i class="fas fa-tools"></i></div>
+                <h3>Bug Fixing &amp; Optimization</h3>
+                <p>Thorough debugging and tuning so your game runs smoothly across both new and older phones.</p>
                 <div class="service-features">
-                    <span><i class="fas fa-check"></i> Memory Management</span>
-                    <span><i class="fas fa-check"></i> Frame Rate Optimization</span>
-                    <span><i class="fas fa-check"></i> Load Time Reduction</span>
+                    <span><i class="fas fa-check"></i> Memory management</span>
+                    <span><i class="fas fa-check"></i> Frame rate optimization</span>
+                    <span><i class="fas fa-check"></i> Faster load times</span>
                 </div>
             </div>
         </div>
@@ -247,76 +198,70 @@
         </div>
     </section>
 
-
-
     <!-- Contact Section -->
     <section id="contact" class="contact">
-        <h2>Let's Connect & Create</h2>
-        <div class="contact-content">
+        <h2>Let's Connect &amp; Create</h2>
+        <div class="contact-card">
             <div class="contact-info">
                 <h3>Ready to bring your vision to life?</h3>
-                <p>I'm passionate about creating immersive gaming experiences that captivate and engage. Whether you
-                    have a concept in mind or need help bringing your ideas to fruition, I'm here to collaborate.</p>
+                <p>Whether you have a fresh concept or need help polishing an existing game, drop a message and let's collaborate.</p>
                 <div class="contact-details">
                     <div class="contact-item">
                         <i class="fas fa-envelope"></i>
-                        <p>milantogadiya621@gmail.com</p>
+                        <span>milantogadiya621@gmail.com</span>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-phone"></i>
-                        <p>+91 99792 60896</p>
+                        <span>+91 99792 60896</span>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt"></i>
-                        <p>Surat, Gujarat, India</p>
+                        <span>Surat, Gujarat, India</span>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-check-circle"></i>
-                        <p>Available for Remote Work</p>
+                        <span>Available for Remote Work</span>
                     </div>
                 </div>
             </div>
+
             <form class="contact-form">
                 <div class="form-group">
-                    <input type="text" id="name" required>
                     <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="e.g. Alex" required>
                 </div>
                 <div class="form-group">
-                    <input type="email" id="email" required>
                     <label for="email">Your Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
                 </div>
                 <div class="form-group">
-                    <input type="text" id="subject" required>
                     <label for="subject">Project Type</label>
+                    <input type="text" id="subject" placeholder="Mobile game, bug fix, prototype..." required>
                 </div>
                 <div class="form-group">
-                    <textarea id="message" required></textarea>
                     <label for="message">Tell me about your project</label>
+                    <textarea id="message" placeholder="Share a few details about your idea..." required></textarea>
                 </div>
                 <button type="submit" class="submit-btn">Start Collaboration <i class="fas fa-arrow-right"></i></button>
             </form>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-info">
-                <h3>Milan Togadiya</h3>
-                <p>Professional Unity Game Developer specializing in creating engaging and optimized gaming experiences
-                    for mobile platforms.</p>
+                <div class="footer-brand-row">
+                    <h3>Milan Togadiya</h3>
+                    <span class="footer-badge">Unity Dev</span>
+                </div>
+                <p>Unity Game Developer specializing in engaging, smooth, and optimized mobile games for Android &amp; iOS.</p>
                 <div class="social-links">
-                    <a href="https://github.com/milantogadiya15" target="_blank" class="social-icon"
-                        aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/milan-togadiya-47a314289/" target="_blank" class="social-icon"
-                        aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.upwork.com/freelancers/~01b83c54c439ef14e5?mp_source=share" target="_blank"
-                        class="social-icon social-upwork" aria-label="Upwork" title="Upwork"><i
-                            class="fas fa-briefcase"></i></a>
-                    <a href="https://www.freelancer.in/u/milan99792?sb=t" target="_blank"
-                        class="social-icon social-freelancer" aria-label="Freelancer" title="Freelancer"><i
-                            class="fas fa-laptop-code"></i></a>
-                    <a href="mailto:milantogadiya621@gmail.com" class="social-icon" aria-label="Email"><i
-                            class="fas fa-envelope"></i></a>
+                    <a href="https://github.com/milantogadiya15" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/milan-togadiya-47a314289/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.upwork.com/freelancers/~01b83c54c439ef14e5?mp_source=share" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Upwork" title="Upwork"><i class="fas fa-briefcase"></i></a>
+                    <a href="https://www.freelancer.in/u/milan99792?sb=t" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Freelancer" title="Freelancer"><i class="fas fa-laptop-code"></i></a>
+                    <a href="mailto:milantogadiya621@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
             <div class="footer-nav">
@@ -340,28 +285,25 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 Milan Togadiya. All Rights Reserved. &nbsp;|&nbsp; <a href="admin.html"
-                    style="color:var(--text-secondary,#666);font-size:12px;text-decoration:none;opacity:0.5;"
-                    title="Admin">Admin</a></p>
+            <p>&copy; <span id="currentYear">2026</span> Milan Togadiya. All Rights Reserved. &nbsp;|&nbsp; <a href="admin.html" title="Admin">Admin</a></p>
         </div>
     </footer>
 
-    <button id="backToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+    <button id="backToTop" type="button" title="Go to top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-    <!-- EmailJS SDK for contact form email sending -->
+    <!-- EmailJS SDK (optional) -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="script.js"></script>
-    <!-- Dynamic Projects Loader -->
-    <script src="js/projects-loader.js"></script>
-    <script>
+    <!-- Compiled TypeScript modules -->
+    <script type="module" src="dist/main.js"></script>
+    <script type="module">
+        import { loadProjects } from './dist/projects-loader.js';
         loadProjects({ containerId: 'projectsContainer', limit: 4, isProjectsPage: false });
     </script>
 
     <!-- Firebase SDK (compat) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    <!-- Firebase Contact Form Integration -->
-    <script src="js/firebase-contact.js"></script>
+    <script type="module" src="dist/firebase-contact.js"></script>
 </body>
 
 </html>

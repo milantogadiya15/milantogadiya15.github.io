@@ -4,380 +4,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Projects – Milan Togadiya</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="security.js"></script>
+    <title>All Projects — Milan Togadiya</title>
+    <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        /* Force project cards to display correctly on this page */
-        .pg-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            max-width: 1300px;
-            margin: 0 auto 3rem;
-        }
-
-        .pg-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            display: flex;
-            flex-direction: row;
-            min-height: 220px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .pg-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 50px rgba(109, 40, 217, 0.25);
-            border-color: rgba(109, 40, 217, 0.2);
-        }
-
-        .pg-media {
-            position: relative;
-            width: 42%;
-            min-width: 42%;
-            flex-shrink: 0;
-            overflow: hidden;
-            background: var(--darker-card-bg);
-            min-height: 220px;
-            aspect-ratio: 9 / 16;
-        }
-
-        .pg-media img,
-        .pg-media video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-
-        .pg-media img {
-            z-index: 0;
-        }
-
-        .pg-media video {
-            z-index: 1;
-        }
-
-        .pg-card:hover .pg-media img {
-            transform: scale(1.06);
-        }
-
-        .pg-badge {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(6px);
-            color: #fff;
-            font-size: 0.72rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: 500;
-            z-index: 2;
-        }
-
-        .pg-info {
-            padding: 2rem 1.5rem 3.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 0;
-        }
-
-        .pg-info-top {
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-        }
-
-        .pg-type {
-            font-size: 0.72rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: block;
-        }
-
-        .pg-info h3 {
-            color: var(--text-color);
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin: 0;
-            line-height: 1.4;
-        }
-
-        .pg-platform {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-            align-items: center;
-            padding: 0.4rem 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .pg-platform span {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.68rem;
-            color: rgba(255, 255, 255, 0.45);
-            font-weight: 500;
-        }
-
-        .pg-platform .status-published {
-            color: #10b981;
-        }
-
-        .pg-platform .status-development {
-            color: #f59e0b;
-        }
-
-        .pg-info p {
-            color: rgba(255, 255, 255, 0.65);
-            font-size: 0.87rem;
-            line-height: 1.65;
-            margin: 0;
-            padding: 1rem 0 0.4rem;
-            flex-grow: 1;
-        }
-
-        .pg-info-footer {
-            display: flex;
-            flex-direction: column;
-            gap: 1.1rem;
-        }
-
-        .pg-tags {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-        }
-
-        .pg-store-btns {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .pg-store-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            padding: 0.45rem 0.8rem;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-            flex: 1;
-            white-space: nowrap;
-        }
-
-        .pg-store-btn.active {
-            background: rgba(16, 185, 129, 0.1);
-            border-color: rgba(16, 185, 129, 0.3);
-            color: var(--accent-color);
-        }
-
-        .pg-store-btn.active:hover {
-            background: rgba(16, 185, 129, 0.2);
-            transform: translateY(-2px);
-        }
-
-        .pg-store-btn.disabled {
-            background: rgba(255, 255, 255, 0.03);
-            border-color: rgba(255, 255, 255, 0.07);
-            color: rgba(255, 255, 255, 0.18);
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-
-
-        .pg-tags span {
-            background: rgba(16, 185, 129, 0.08);
-            color: var(--accent-color);
-            padding: 0.22rem 0.65rem;
-            border-radius: 12px;
-            font-size: 0.7rem;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            font-weight: 500;
-        }
-
-        /* Hide animation */
-        .pg-card.hidden {
-            display: none;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .pg-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .pg-card {
-                flex-direction: column;
-                min-height: unset;
-            }
-
-            .pg-media {
-                width: 100%;
-                min-width: 100%;
-                height: 200px;
-                position: relative;
-            }
-
-            .pg-media img {
-                position: absolute;
-            }
-        }
-
-        /* Back button */
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            color: var(--accent-color);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            padding: 0.6rem 1.4rem;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            background: rgba(16, 185, 129, 0.05);
-            margin-top: 1.5rem;
-        }
-
-        .back-link:hover {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: var(--accent-color);
-            transform: translateX(-3px);
-        }
-
-        #noResults {
-            display: none;
-            text-align: center;
-            padding: 4rem 0;
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 1.05rem;
-        }
-
-        #noResults i {
-            font-size: 2.5rem;
-            display: block;
-            margin-bottom: 1rem;
-        }
-
-        /* Compact hero since description/button are removed */
-        .project-header {
-            padding-bottom: 30px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="security.js"></script>
 </head>
 
 <body>
-
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="logo">Milan Togadiya</div>
+    <nav class="navbar" aria-label="Primary Navigation">
+        <a href="index.html" class="brand-wrap">
+            <span class="brand-icon-wrapper">MT</span>
+            <span class="brand-title-group">
+                <span class="logo">Milan Togadiya</span>
+                <span class="brand-badge">Portfolio</span>
+            </span>
+        </a>
         <ul class="nav-links">
             <li><a href="index.html#home">Home</a></li>
             <li><a href="index.html#skills">Skills</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
             <li><a href="index.html#services">Services</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="index.html#contact" class="nav-cta">Say Hello</a></li>
         </ul>
-        <div class="burger">
+        <div class="nav-status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open for Work</span>
+        </div>
+        <button class="burger" type="button" aria-label="Toggle menu">
             <div class="line1"></div>
             <div class="line2"></div>
             <div class="line3"></div>
-        </div>
+        </button>
     </nav>
 
-    <!-- Page Hero -->
-    <div class="project-header">
-        <span class="section-subtitle" style="display:block;margin-bottom:0.8rem;">My Portfolio</span>
-        <h1>All Projects</h1>
-        <!-- <p>A complete showcase of my game development work — from hyper-casual to strategy simulators.</p> -->
-        <!-- <a href="index.html" class="cta-button secondary"
-            style="display:inline-flex;align-items:center;gap:0.6rem;margin-top:1.8rem;padding:0.8rem 1.8rem;border-radius:30px;text-decoration:none;font-weight:500;font-size:0.95rem;">
-            <i class="fas fa-arrow-left"></i> Back to Home
-        </a> -->
-    </div>
+    <!-- Page Header -->
+    <header class="project-header">
+        <div class="project-banner">
+            <span class="section-subtitle">Game Showcase</span>
+            <h1>All <span class="hero-hand-accent">Projects</span></h1>
+            <p>Browse the games I've created — from relaxing puzzles and card games to fast action strategy.</p>
+            <div class="banner-meta">
+                <span class="banner-chip"><i class="fab fa-unity"></i> Unity 2D &amp; 3D</span>
+                <span class="banner-chip"><i class="fas fa-mobile-alt"></i> Android &amp; iOS</span>
+                <span class="banner-chip"><i class="fas fa-gamepad"></i> Casual &amp; Strategy</span>
+            </div>
+            <a href="index.html" class="back-home-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </header>
 
-    <!-- Filter Buttons -->
-    <div class="all-projects" id="allProjects">
-        <div class="project-filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="casual">Casual</button>
-            <button class="filter-btn" data-filter="hyper-casual">Hyper Casual</button>
-            <button class="filter-btn" data-filter="action">Action</button>
-            <button class="filter-btn" data-filter="puzzle">Puzzle</button>
-            <button class="filter-btn" data-filter="strategy">Strategy</button>
-            <button class="filter-btn" data-filter="word">Word Game</button>
+    <!-- Filter & Projects Grid -->
+    <main class="all-projects" id="allProjects">
+        <div class="filter-bar">
+            <div class="project-filters" role="group" aria-label="Filter projects by category">
+                <button class="filter-btn active" type="button" data-filter="all">All</button>
+                <button class="filter-btn" type="button" data-filter="casual">Casual</button>
+                <button class="filter-btn" type="button" data-filter="hyper-casual">Hyper Casual</button>
+                <button class="filter-btn" type="button" data-filter="action">Action</button>
+                <button class="filter-btn" type="button" data-filter="puzzle">Puzzle</button>
+                <button class="filter-btn" type="button" data-filter="strategy">Strategy</button>
+                <button class="filter-btn" type="button" data-filter="word">Word Game</button>
+            </div>
+            <div class="projects-count" id="projectsCount"></div>
         </div>
 
-        <!-- Projects Grid -->
         <div class="pg-grid" id="projectsGrid">
-            <!-- Projects loaded dynamically from projects.json -->
+            <!-- Projects loaded dynamically via TypeScript -->
         </div>
 
-        <div id="noResults"
-            style="display:none;text-align:center;padding:4rem 0;color:rgba(255,255,255,0.4);font-size:1.05rem;">
-            <i class="fas fa-search" style="font-size:2.5rem;display:block;margin-bottom:1rem;"></i>
-            No projects found in this category.
+        <div id="noResults" role="status" aria-live="polite">
+            <i class="fas fa-folder-open" aria-hidden="true"></i>
+            <h3>No projects in this category</h3>
+            <p>Try picking another filter or browse all shipped games.</p>
+            <button type="button" class="cta-button secondary" id="resetFiltersBtn">Show All Projects</button>
         </div>
-    </div>
 
-    <div class="center-button" style="margin-top:3rem;">
-        <a href="index.html#contact" class="cta-button">Discuss Your Project <i class="fas fa-arrow-right"></i></a>
-    </div>
-    </div>
-
-
-
+        <div class="center-button">
+            <a href="index.html#contact" class="cta-button primary">Have a Game Idea? Let's Talk <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </main>
 
     <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-info">
-                <h3>Milan Togadiya</h3>
-                <p>Professional Unity Game Developer specializing in creating engaging and optimized gaming experiences
-                    for mobile platforms.</p>
+                <div class="footer-brand-row">
+                    <h3>Milan Togadiya</h3>
+                    <span class="footer-badge">Unity Dev</span>
+                </div>
+                <p>Unity Game Developer specializing in engaging, smooth, and optimized mobile games for Android &amp; iOS.</p>
                 <div class="social-links">
-                    <a href="https://github.com/milantogadiya15" target="_blank" class="social-icon"
-                        aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/milan-togadiya-47a314289/" target="_blank" class="social-icon"
-                        aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.upwork.com/freelancers/~01b83c54c439ef14e5?mp_source=share" target="_blank"
-                        class="social-icon social-upwork" aria-label="Upwork"><i class="fas fa-briefcase"></i></a>
-                    <a href="https://www.freelancer.in/u/milan99792?sb=t" target="_blank"
-                        class="social-icon social-freelancer" aria-label="Freelancer"><i
-                            class="fas fa-laptop-code"></i></a>
-                    <a href="mailto:milantogadiya621@gmail.com" class="social-icon" aria-label="Email"><i
-                            class="fas fa-envelope"></i></a>
+                    <a href="https://github.com/milantogadiya15" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/milan-togadiya-47a314289/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.upwork.com/freelancers/~01b83c54c439ef14e5?mp_source=share" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Upwork" title="Upwork"><i class="fas fa-briefcase"></i></a>
+                    <a href="https://www.freelancer.in/u/milan99792?sb=t" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Freelancer" title="Freelancer"><i class="fas fa-laptop-code"></i></a>
+                    <a href="mailto:milantogadiya621@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
             <div class="footer-nav">
@@ -401,26 +124,23 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 Milan Togadiya. All Rights Reserved. &nbsp;|&nbsp;
-                <a href="admin.html"
-                    style="color:var(--text-secondary,#666);font-size:12px;text-decoration:none;opacity:0.5;"
-                    title="Admin">Admin</a>
-            </p>
+            <p>&copy; <span id="currentYear">2026</span> Milan Togadiya. All Rights Reserved. &nbsp;|&nbsp; <a href="admin.html" title="Admin">Admin</a></p>
         </div>
     </footer>
 
-    <button id="backToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+    <button id="backToTop" type="button" title="Go to top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-    <script src="script.js"></script>
-    <!-- Dynamic Projects Loader -->
-    <script src="js/projects-loader.js"></script>
-    <script>
+    <!-- Compiled TypeScript modules -->
+    <script type="module" src="dist/main.js"></script>
+    <script type="module">
+        import { loadProjects } from './dist/projects-loader.js';
         loadProjects({
             containerId: 'projectsGrid',
             limit: 0,
             isProjectsPage: true,
             filterBtns: '.filter-btn',
-            noResultsId: 'noResults'
+            noResultsId: 'noResults',
+            countId: 'projectsCount'
         });
     </script>
 </body>
