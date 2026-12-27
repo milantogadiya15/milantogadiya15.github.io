@@ -1,4 +1,40 @@
 const PROJECTS_JSON_URL = './projects.json';
+const FIREBASE_PUBLIC_CONFIG = {
+    apiKey: 'AIzaSyDnkXQ5v47iiABI8mVxyO1XRZoBHvhRITQ',
+    authDomain: 'portfolio-c8f33.firebaseapp.com',
+    projectId: 'portfolio-c8f33',
+    storageBucket: 'portfolio-c8f33.firebasestorage.app',
+    messagingSenderId: '723187942501',
+    appId: '1:723187942501:web:0b93a234ef542bd748728c',
+    measurementId: 'G-5RDZXNM0XH'
+};
+function sortProjects(list) {
+    return [...list].sort((a, b) => {
+        const oa = Number.isFinite(Number(a.order)) ? Number(a.order) : 999;
+        const ob = Number.isFinite(Number(b.order)) ? Number(b.order) : 999;
+        if (oa !== ob)
+            return oa - ob;
+        return String(a.title || '').localeCompare(String(b.title || ''));
+    });
+}
+async function fetchProjectsFromFirestore() {
+    try {
+        if (!window.firebase)
+            return null;
+        if (!window.firebase.apps.length) {
+            window.firebase.initializeApp(FIREBASE_PUBLIC_CONFIG);
+        }
+        const db = window.firebase.firestore();
+        const snap = await db.collection('projects').get();
+        if (snap.empty)
+            return null;
+        return sortProjects(snap.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
+    }
+    catch (err) {
+        console.warn('[projects-loader] Firestore fallback to projects.json:', err);
+        return null;
+    }
+}
 function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
@@ -129,23 +165,30 @@ export async function loadProjects(opts = {}) {
             <i class="fas fa-spinner fa-spin"></i>
             <p>Loading projects…</p>
         </div>`;
-    let data;
-    try {
-        const res = await fetch(`${PROJECTS_JSON_URL}?t=${Date.now()}`);
-        if (!res.ok)
-            throw new Error(`HTTP ${res.status}`);
-        data = (await res.json());
+    let allProjects = [];
+    const firestoreProjects = await fetchProjectsFromFirestore();
+    if (firestoreProjects && firestoreProjects.length > 0) {
+        allProjects = firestoreProjects;
     }
-    catch (err) {
-        container.innerHTML = `
-            <div class="projects-state is-error">
-                <i class="fas fa-exclamation-triangle"></i>
-                <p>Could not load projects right now. Please try again later.</p>
-            </div>`;
-        console.error('[projects-loader]', err);
-        return;
+    else {
+        let data;
+        try {
+            const res = await fetch(`${PROJECTS_JSON_URL}?t=${Date.now()}`);
+            if (!res.ok)
+                throw new Error(`HTTP ${res.status}`);
+            data = (await res.json());
+            allProjects = sortProjects(data.projects ?? []);
+        }
+        catch (err) {
+            container.innerHTML = `
+                <div class="projects-state is-error">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Could not load projects right now. Please try again later.</p>
+                </div>`;
+            console.error('[projects-loader]', err);
+            return;
+        }
     }
-    const allProjects = data.projects ?? [];
     const displayed = limit > 0 ? allProjects.slice(0, limit) : allProjects;
     container.innerHTML = displayed
         .map((project, index) => renderProjectCard(project, isProjectsPage, index))

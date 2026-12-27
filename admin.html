@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Milan Togadiya Portfolio</title>
+    <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -54,6 +55,11 @@
                     <span>Messages</span>
                     <span class="badge" id="unreadBadge">0</span>
                 </a>
+                <a href="#" class="nav-item" data-tab="projects">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Projects</span>
+                    <span class="badge projects-badge" id="projectsCountBadge">0</span>
+                </a>
                 <a href="#" class="nav-item" data-tab="stats">
                     <i class="fas fa-chart-bar"></i>
                     <span>Statistics</span>
@@ -77,12 +83,23 @@
                 <div class="header-left">
                     <h2 id="pageTitle">📬 Messages</h2>
                 </div>
-                <div class="header-right">
+                <div class="header-right" id="messagesHeaderActions">
                     <button id="markAllReadBtn" class="action-btn secondary">
                         <i class="fas fa-check-double"></i> Mark All Read
                     </button>
                     <button id="clearAllBtn" class="action-btn danger">
                         <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                <div class="header-right hidden" id="projectsHeaderActions">
+                    <button id="importProjectsBtn" class="action-btn secondary" title="Import existing projects from projects.json into Admin & Firestore">
+                        <i class="fas fa-cloud-download-alt"></i> Sync from JSON
+                    </button>
+                    <button id="exportProjectsBtn" class="action-btn secondary" title="Download projects.json for GitHub">
+                        <i class="fas fa-file-export"></i> Export JSON
+                    </button>
+                    <button id="addProjectBtn" class="action-btn primary">
+                        <i class="fas fa-plus"></i> Add Project
                     </button>
                 </div>
             </header>
@@ -112,6 +129,22 @@
                     <div class="empty-icon"><i class="fas fa-inbox"></i></div>
                     <h3>No messages yet</h3>
                     <p>When someone contacts you through your portfolio, messages will appear here.</p>
+                </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="projectsTab" class="tab-content">
+                <div class="projects-sync-banner" id="projectsSyncBanner">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="projectsSyncText">Loading projects…</span>
+                </div>
+                <div id="adminProjectsList" class="admin-projects-grid">
+                    <!-- populated by js/firebase-admin.js -->
+                </div>
+                <div id="projectsEmptyState" class="empty-state hidden">
+                    <div class="empty-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3>No projects yet</h3>
+                    <p>Click <strong>Sync from JSON</strong> to import your existing games, or <strong>Add Project</strong> to create a new one.</p>
                 </div>
             </div>
 
@@ -189,6 +222,105 @@
             </div>
         </div>
     </div>
+
+    <!-- Project Add/Edit Modal -->
+    <div id="projectModal" class="modal-overlay hidden">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <div class="modal-sender-info">
+                    <div class="sender-avatar"><i class="fas fa-gamepad"></i></div>
+                    <div>
+                        <h3 id="projectModalTitle">Add New Project</h3>
+                        <p>Changes save to Firebase Firestore &amp; update live portfolio</p>
+                    </div>
+                </div>
+                <button id="closeProjectModal" class="close-btn" type="button"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="projectForm" class="modal-body project-form">
+                <input type="hidden" id="projId">
+                <div class="form-grid-2">
+                    <div class="pf-group">
+                        <label for="projTitle">Game Title *</label>
+                        <input type="text" id="projTitle" required placeholder="e.g. Save The Dog">
+                    </div>
+                    <div class="pf-group">
+                        <label for="projType">Type / Genre Label *</label>
+                        <input type="text" id="projType" required placeholder="e.g. 2D · Hyper Casual">
+                    </div>
+                </div>
+                <div class="form-grid-3">
+                    <div class="pf-group">
+                        <label for="projPlatform">Platform</label>
+                        <input type="text" id="projPlatform" value="Android" placeholder="Android / iOS">
+                    </div>
+                    <div class="pf-group">
+                        <label for="projEngine">Engine</label>
+                        <input type="text" id="projEngine" value="Unity" placeholder="Unity">
+                    </div>
+                    <div class="pf-group">
+                        <label for="projStatus">Status</label>
+                        <select id="projStatus">
+                            <option value="published">Published</option>
+                            <option value="development">In Development</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pf-group">
+                    <label>Categories (for Projects Page filter)</label>
+                    <div class="checkbox-pills">
+                        <label><input type="checkbox" name="projCategories" value="casual"> Casual</label>
+                        <label><input type="checkbox" name="projCategories" value="hyper-casual"> Hyper Casual</label>
+                        <label><input type="checkbox" name="projCategories" value="action"> Action</label>
+                        <label><input type="checkbox" name="projCategories" value="puzzle"> Puzzle</label>
+                        <label><input type="checkbox" name="projCategories" value="strategy"> Strategy</label>
+                        <label><input type="checkbox" name="projCategories" value="word"> Word Game</label>
+                    </div>
+                </div>
+                <div class="pf-group">
+                    <label for="projDescription">Description *</label>
+                    <textarea id="projDescription" rows="3" required placeholder="Short engaging description of your game…"></textarea>
+                </div>
+                <div class="form-grid-2">
+                    <div class="pf-group">
+                        <label for="projTags">Tags (comma separated)</label>
+                        <input type="text" id="projTags" placeholder="Unity, C#, 2D, Puzzle">
+                    </div>
+                    <div class="pf-group">
+                        <label for="projOrder">Display Order (1 = first)</label>
+                        <input type="number" id="projOrder" min="1" value="1">
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="pf-group">
+                        <label for="projImage">Image Path / URL</label>
+                        <input type="text" id="projImage" placeholder="assets/icons/Project2.png">
+                    </div>
+                    <div class="pf-group">
+                        <label for="projVideo">Video Path / URL</label>
+                        <input type="text" id="projVideo" placeholder="assets/videos/Project2.mp4">
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="pf-group">
+                        <label for="projPlayStore">Play Store URL (optional)</label>
+                        <input type="url" id="projPlayStore" placeholder="https://play.google.com/store/apps/details?id=...">
+                    </div>
+                    <div class="pf-group">
+                        <label for="projAppStore">App Store URL (optional)</label>
+                        <input type="url" id="projAppStore" placeholder="https://apps.apple.com/app/...">
+                    </div>
+                </div>
+                <div class="modal-footer project-modal-footer">
+                    <button type="button" id="cancelProjectBtn" class="action-btn secondary">Cancel</button>
+                    <button type="submit" class="action-btn primary" id="saveProjectBtn">
+                        <i class="fas fa-save"></i> Save Project
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminToast" class="admin-toast hidden"></div>
 
     <script src="admin.js"></script>
 

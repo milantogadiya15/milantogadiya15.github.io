@@ -1,6 +1,40 @@
 import type { LoadProjectsOptions, Project, ProjectsData } from './types.js';
 
 const PROJECTS_JSON_URL = './projects.json';
+const FIREBASE_PUBLIC_CONFIG: Record<string, string> = {
+    apiKey: 'AIzaSyDnkXQ5v47iiABI8mVxyO1XRZoBHvhRITQ',
+    authDomain: 'portfolio-c8f33.firebaseapp.com',
+    projectId: 'portfolio-c8f33',
+    storageBucket: 'portfolio-c8f33.firebasestorage.app',
+    messagingSenderId: '723187942501',
+    appId: '1:723187942501:web:0b93a234ef542bd748728c',
+    measurementId: 'G-5RDZXNM0XH'
+};
+
+function sortProjects(list: Project[]): Project[] {
+    return [...list].sort((a, b) => {
+        const oa = Number.isFinite(Number(a.order)) ? Number(a.order) : 999;
+        const ob = Number.isFinite(Number(b.order)) ? Number(b.order) : 999;
+        if (oa !== ob) return oa - ob;
+        return String(a.title || '').localeCompare(String(b.title || ''));
+    });
+}
+
+async function fetchProjectsFromFirestore(): Promise<Project[] | null> {
+    try {
+        if (!window.firebase) return null;
+        if (!window.firebase.apps.length) {
+            window.firebase.initializeApp(FIREBASE_PUBLIC_CONFIG);
+        }
+        const db = window.firebase.firestore();
+        const snap = await db.collection('projects').get();
+        if (snap.empty) return null;
+        return sortProjects(snap.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
+    } catch (err) {
+        console.warn('[projects-loader] Firestore fallback to projects.json:', err);
+        return null;
+    }
+}
 
 function escapeHtml(text: string): string {
     const div = document.createElement('div');
@@ -163,22 +197,29 @@ export async function loadProjects(opts: LoadProjectsOptions = {}): Promise<void
             <p>Loading projects…</p>
         </div>`;
 
-    let data: ProjectsData;
-    try {
-        const res = await fetch(`${PROJECTS_JSON_URL}?t=${Date.now()}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        data = (await res.json()) as ProjectsData;
-    } catch (err) {
-        container.innerHTML = `
-            <div class="projects-state is-error">
-                <i class="fas fa-exclamation-triangle"></i>
-                <p>Could not load projects right now. Please try again later.</p>
-            </div>`;
-        console.error('[projects-loader]', err);
-        return;
+    let allProjects: Project[] = [];
+
+    const firestoreProjects = await fetchProjectsFromFirestore();
+    if (firestoreProjects && firestoreProjects.length > 0) {
+        allProjects = firestoreProjects;
+    } else {
+        let data: ProjectsData;
+        try {
+            const res = await fetch(`${PROJECTS_JSON_URL}?t=${Date.now()}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            data = (await res.json()) as ProjectsData;
+            allProjects = sortProjects(data.projects ?? []);
+        } catch (err) {
+            container.innerHTML = `
+                <div class="projects-state is-error">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Could not load projects right now. Please try again later.</p>
+                </div>`;
+            console.error('[projects-loader]', err);
+            return;
+        }
     }
 
-    const allProjects = data.projects ?? [];
     const displayed = limit > 0 ? allProjects.slice(0, limit) : allProjects;
 
     container.innerHTML = displayed

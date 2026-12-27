@@ -12,6 +12,7 @@ export interface Project {
     image?: string;
     video?: string;
     tags: string[];
+    order?: number;
     playStoreUrl?: string;
     appStoreUrl?: string;
 }
@@ -50,10 +51,21 @@ export interface EmailJSClient {
     ) => Promise<unknown>;
 }
 
+export interface FirebaseFirestoreDocSnapshot {
+    id: string;
+    data: () => Project;
+}
+
+export interface FirebaseFirestoreQuerySnapshot {
+    empty: boolean;
+    docs: FirebaseFirestoreDocSnapshot[];
+}
+
 export interface FirebaseFirestoreCollection {
     doc: (id: string) => {
         set: (data: ContactMessage) => Promise<void>;
     };
+    get: () => Promise<FirebaseFirestoreQuerySnapshot>;
 }
 
 export interface FirebaseFirestoreInstance {
