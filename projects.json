@@ -8,6 +8,7 @@
             "engine": "Unity",
             "status": "published",
             "categories": [
+                "game",
                 "hyper-casual",
                 "puzzle"
             ],
@@ -22,7 +23,8 @@
                 "Hyper Casual"
             ],
             "playStoreUrl": "",
-            "appStoreUrl": ""
+            "appStoreUrl": "",
+            "order": 1
         },
         {
             "id": "project-3",
@@ -32,6 +34,7 @@
             "engine": "Unity",
             "status": "published",
             "categories": [
+                "game",
                 "casual"
             ],
             "description": "Classic solitaire with intuitive drag-and-drop controls, undo options, and endless reshuffling. A smooth, relaxing experience for casual players and card game enthusiasts.",
@@ -45,7 +48,8 @@
                 "Casual"
             ],
             "playStoreUrl": "",
-            "appStoreUrl": ""
+            "appStoreUrl": "",
+            "order": 2
         },
         {
             "id": "project-4",
@@ -55,6 +59,7 @@
             "engine": "Unity",
             "status": "published",
             "categories": [
+                "game",
                 "action",
                 "strategy"
             ],
@@ -70,7 +75,8 @@
                 "War Simulator"
             ],
             "playStoreUrl": "",
-            "appStoreUrl": ""
+            "appStoreUrl": "",
+            "order": 3
         },
         {
             "id": "project-5",
@@ -80,6 +86,7 @@
             "engine": "Unity",
             "status": "published",
             "categories": [
+                "game",
                 "casual",
                 "puzzle"
             ],
@@ -94,7 +101,8 @@
                 "Match Puzzle"
             ],
             "playStoreUrl": "",
-            "appStoreUrl": ""
+            "appStoreUrl": "",
+            "order": 4
         },
         {
             "id": "project-6",
@@ -104,6 +112,7 @@
             "engine": "Unity",
             "status": "published",
             "categories": [
+                "game",
                 "casual",
                 "puzzle",
                 "strategy"
@@ -120,7 +129,8 @@
                 "Brain Training"
             ],
             "playStoreUrl": "",
-            "appStoreUrl": ""
+            "appStoreUrl": "",
+            "order": 5
         },
         {
             "id": "project-7",
@@ -130,6 +140,7 @@
             "engine": "Unity",
             "status": "published",
             "categories": [
+                "game",
                 "casual",
                 "puzzle",
                 "word"
@@ -146,7 +157,8 @@
                 "Brain Training"
             ],
             "playStoreUrl": "",
-            "appStoreUrl": ""
+            "appStoreUrl": "",
+            "order": 6
         }
     ]
 }

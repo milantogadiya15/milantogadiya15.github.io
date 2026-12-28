@@ -4,17 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Game Projects — Milan Togadiya | Unity Game Developer</title>
-    <meta name="description" content="Explore Unity 2D &amp; 3D mobile games developed by Milan Togadiya — casual, hyper-casual, puzzle, word, action &amp; strategy games for Android &amp; iOS.">
-    <meta name="keywords" content="Milan Togadiya Projects, Unity Games Portfolio, 2D Puzzle Games, 3D Strategy Games, Hyper Casual Mobile Games, Android Game Showcase">
+    <title>All Projects — Milan Togadiya | Games, Apps, Web, Automation &amp; AI</title>
+    <meta name="description" content="Explore shipped Unity 2D/3D games, mobile apps, full-stack web platforms, workflow automation, and AI systems built by Milan Togadiya.">
+    <meta name="keywords" content="Milan Togadiya Projects, Unity Games, Mobile Apps, Web Development, Workflow Automation, AI Systems, Portfolio Showcase">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f7f9fc">
     <link rel="canonical" href="https://milantogadiya15.github.io/projects.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://milantogadiya15.github.io/projects.html">
-    <meta property="og:title" content="All Projects — Milan Togadiya | Unity Game Developer">
-    <meta property="og:description" content="Browse Unity 2D &amp; 3D mobile games for Android &amp; iOS built by Milan Togadiya.">
+    <meta property="og:title" content="All Projects — Milan Togadiya">
+    <meta property="og:description" content="Games, Mobile Apps, Web Platforms, Automation &amp; AI projects crafted by Milan Togadiya.">
     <meta property="og:image" content="https://milantogadiya15.github.io/assets/icons/Project4.png">
-    <link rel="stylesheet" href="fonts/fonts.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
@@ -22,25 +26,30 @@
 </head>
 
 <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
     <!-- Navigation -->
     <nav class="navbar" aria-label="Primary Navigation">
         <a href="index.html" class="brand-wrap">
             <span class="brand-icon-wrapper">MT</span>
             <span class="brand-title-group">
                 <span class="logo">Milan Togadiya</span>
-                <span class="brand-badge">Portfolio</span>
+                <span class="brand-badge">Engineer</span>
             </span>
         </a>
         <ul class="nav-links">
             <li><a href="index.html#home">Home</a></li>
-            <li><a href="index.html#skills">Skills</a></li>
-            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="index.html#ecosystem">Capabilities</a></li>
+            <li><a href="index.html#process">Workflow</a></li>
+            <li><a href="projects.html" class="active">Work</a></li>
             <li><a href="index.html#services">Services</a></li>
-            <li><a href="index.html#contact" class="nav-cta">Say Hello</a></li>
+            <li><a href="index.html#contact" class="nav-cta">Start a Project</a></li>
         </ul>
         <div class="nav-status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Open for Work</span>
+            <span>Available Worldwide</span>
         </div>
         <button class="burger" type="button" aria-label="Toggle menu">
             <div class="line1"></div>
@@ -52,13 +61,15 @@
     <!-- Page Header -->
     <header class="project-header">
         <div class="project-banner">
-            <span class="section-subtitle">Game Showcase</span>
-            <h1>All <span class="hero-hand-accent">Projects</span></h1>
-            <p>Browse the games I've created — from relaxing puzzles and card games to fast action strategy.</p>
+            <span class="section-subtitle"><span class="mono-prefix">ARCHIVE //</span> Portfolio Showcase</span>
+            <h1>Selected <span class="gradient-ink">Projects</span></h1>
+            <p>Browse shipped mobile games and expanding work across apps, web platforms, automation pipelines, and AI systems — synced live from my Admin Panel.</p>
             <div class="banner-meta">
-                <span class="banner-chip"><i class="fab fa-unity"></i> Unity 2D &amp; 3D</span>
-                <span class="banner-chip"><i class="fas fa-mobile-alt"></i> Android &amp; iOS</span>
-                <span class="banner-chip"><i class="fas fa-gamepad"></i> Casual &amp; Strategy</span>
+                <span class="banner-chip"><i class="bi bi-controller"></i> Games</span>
+                <span class="banner-chip"><i class="bi bi-phone"></i> Apps</span>
+                <span class="banner-chip"><i class="bi bi-globe2"></i> Web</span>
+                <span class="banner-chip"><i class="bi bi-diagram-3"></i> Automation</span>
+                <span class="banner-chip"><i class="bi bi-cpu"></i> AI</span>
             </div>
             <a href="index.html" class="back-home-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
         </div>
@@ -69,12 +80,15 @@
         <div class="filter-bar">
             <div class="project-filters" role="group" aria-label="Filter projects by category">
                 <button class="filter-btn active" type="button" data-filter="all">All</button>
+                <button class="filter-btn" type="button" data-filter="game">Games</button>
+                <button class="filter-btn" type="button" data-filter="app">Apps</button>
+                <button class="filter-btn" type="button" data-filter="web">Web</button>
+                <button class="filter-btn" type="button" data-filter="automation">Automation</button>
+                <button class="filter-btn" type="button" data-filter="ai">AI</button>
                 <button class="filter-btn" type="button" data-filter="casual">Casual</button>
                 <button class="filter-btn" type="button" data-filter="hyper-casual">Hyper Casual</button>
-                <button class="filter-btn" type="button" data-filter="action">Action</button>
                 <button class="filter-btn" type="button" data-filter="puzzle">Puzzle</button>
                 <button class="filter-btn" type="button" data-filter="strategy">Strategy</button>
-                <button class="filter-btn" type="button" data-filter="word">Word Game</button>
             </div>
             <div class="projects-count" id="projectsCount"></div>
         </div>
@@ -85,13 +99,13 @@
 
         <div id="noResults" role="status" aria-live="polite">
             <i class="fas fa-folder-open" aria-hidden="true"></i>
-            <h3>No projects in this category</h3>
-            <p>Try picking another filter or browse all shipped games.</p>
+            <h3>No projects in this category yet</h3>
+            <p>More projects across Apps, Web, Automation &amp; AI are added dynamically from the Admin Panel.</p>
             <button type="button" class="cta-button secondary" id="resetFiltersBtn">Show All Projects</button>
         </div>
 
         <div class="center-button">
-            <a href="index.html#contact" class="cta-button primary">Have a Game Idea? Let's Talk <i class="fas fa-arrow-right"></i></a>
+            <a href="index.html#contact" class="cta-button primary">Have an Idea? Let's Build It <i class="fas fa-arrow-right"></i></a>
         </div>
     </main>
 
@@ -101,9 +115,9 @@
             <div class="footer-info">
                 <div class="footer-brand-row">
                     <h3>Milan Togadiya</h3>
-                    <span class="footer-badge">Unity Dev</span>
+                    <span class="footer-badge">Global Dev</span>
                 </div>
-                <p>Unity Game Developer specializing in engaging, smooth, and optimized mobile games for Android &amp; iOS.</p>
+                <p>Engineering connected Games, Mobile Apps, Web Platforms, Automation Pipelines, and AI Systems for ambitious teams worldwide.</p>
                 <div class="social-links">
                     <a href="https://github.com/milantogadiya15" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
                     <a href="https://www.linkedin.com/in/milan-togadiya-47a314289/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -113,27 +127,26 @@
                 </div>
             </div>
             <div class="footer-nav">
-                <h4>Quick Links</h4>
+                <h4>Navigation</h4>
                 <div class="footer-links">
                     <a href="index.html#home">Home</a>
-                    <a href="index.html#skills">Skills</a>
-                    <a href="index.html#projects">Projects</a>
+                    <a href="index.html#ecosystem">Capabilities</a>
+                    <a href="index.html#process">Workflow</a>
                     <a href="index.html#services">Services</a>
                     <a href="index.html#contact">Contact</a>
-                    <a href="projects.html">All Projects</a>
                 </div>
             </div>
             <div class="footer-contact">
-                <h4>Contact Info</h4>
+                <h4>Direct Contact</h4>
                 <div class="footer-contact-info">
                     <p><i class="fas fa-envelope"></i> milantogadiya621@gmail.com</p>
                     <p><i class="fas fa-phone"></i> +91 99792 60896</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Surat, Gujarat, India</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Surat, Gujarat, India (GMT+5:30)</p>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; <span id="currentYear">2026</span> Milan Togadiya. All Rights Reserved. &nbsp;|&nbsp; <a href="admin.html" title="Admin">Admin</a></p>
+            <p>&copy; <span id="currentYear">2026</span> Milan Togadiya. All Rights Reserved. &nbsp;|&nbsp; <a href="admin.html" title="Admin Panel">Admin</a></p>
         </div>
     </footer>
 
